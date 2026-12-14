@@ -165,7 +165,7 @@ project_overview_ui <- function() {
 trials_ui <- function() {
   tagList(
     p(class = "section-help",
-      "Each row is one trial design. If the same design runs at multiple sites or years, list it once here \u2014 you'll record each implementation in Section 2.6. Create a separate trial when the research question, treatments, or design differ."),
+      "Each row is one trial design. If the same design runs at multiple sites or years, list it once here \u2014 you'll record each implementation in Section 6. Create a separate trial when the research question, treatments, or design differ."),
     wellPanel(
       fluidRow(
         column(4, textInput("trial_name_in", "Trial name", placeholder = "e.g. Nitrogen rate trial")),
@@ -312,7 +312,7 @@ implementation_ui <- function() {
 summary_ui <- function() {
   tagList(
     p(class = "section-help",
-      "This section fills in automatically from Sections 2.1\u20132.6, and summarises the scale and complexity of what you have described \u2014 useful for both you and AAGI to see where design or analysis support is likely to be needed."),
+      "This section fills in automatically from Sections 2\u20136, and summarises the scale and complexity of what you have described \u2014 useful for both you and AAGI to see where design or analysis support is likely to be needed."),
     DTOutput("summary_table")
   )
 }
@@ -587,7 +587,7 @@ server <- function(input, output, session) {
     setNames(rv$trials$trial_id, paste0(rv$trials$trial_id, " - ", rv$trials$trial_name))
   })
 
-  # ---------------- 2.1 Trials ----------------
+  # ---------------- 2. Trials ----------------
   observeEvent(input$add_trial, {
     req(input$trial_name_in)
     if (is.null(rv$edit_trial_id)) {
@@ -650,7 +650,7 @@ server <- function(input, output, session) {
     rv$implementation <- rv$implementation[!rv$implementation$trial_id %in% removed_ids, , drop = FALSE]
   })
 
-  # ---------------- 2.2 Factors & Levels ----------------
+  # ---------------- 3. Factors & Levels ----------------
   output$factor_trial_select <- renderUI({
     selectInput("factor_trial_in", "Trial", choices = trial_choices())
   })
@@ -772,7 +772,7 @@ server <- function(input, output, session) {
               options = list(dom = "t", pageLength = 10))
   })
 
-  # ---------------- 2.4 Responses ----------------
+  # ---------------- 4. Responses ----------------
   output$response_trial_select <- renderUI({
     selectInput("response_trial_in", "Trial", choices = trial_choices())
   })
@@ -860,7 +860,7 @@ server <- function(input, output, session) {
     }
   })
 
-  # ---------------- 2.5 Questions ----------------
+  # ---------------- 5. Questions ----------------
   output$question_trial_select <- renderUI({
     selectInput("question_trial_in", "Trial", choices = trial_choices())
   })
@@ -955,7 +955,7 @@ server <- function(input, output, session) {
     rv$questions <- rv$questions[-sel, , drop = FALSE]
   })
 
-  # ---------------- 2.6 Implementation ----------------
+  # ---------------- 6. Implementation ----------------
   output$impl_trial_select <- renderUI({
     selectInput("impl_trial_in", "Trial", choices = trial_choices())
   })
@@ -1015,7 +1015,7 @@ server <- function(input, output, session) {
     rv$implementation <- rv$implementation[-sel, , drop = FALSE]
   })
 
-  # ---------------- 2.7 Summary ----------------
+  # ---------------- 7. Summary ----------------
   summary_df <- reactive({
     if (nrow(rv$trials) == 0) return(empty_summary())
     do.call(rbind, lapply(seq_len(nrow(rv$trials)), function(i) {
@@ -1162,17 +1162,17 @@ server <- function(input, output, session) {
     write_sheet("2. Trials", rv$trials,
                 c("Trial ID", "Trial Name", "Trial Aim", "Design Support Requested", "Analysis Support Requested"))
     write_sheet("3. Factors", rv$factors, c("Trial ID", "Factor", "Number of Levels"))
-    write_sheet("4. Levels", rv$levels, c("Trial ID", "Factor", "Level #", "Level Description"))
-    write_sheet("5. Responses", rv$responses,
+    write_sheet("3. Levels", rv$levels, c("Trial ID", "Factor", "Level #", "Level Description"))
+    write_sheet("4. Responses", rv$responses,
                 c("Trial ID", "Response Variable", "Units", "Data Type", "Measurement Method",
                   "Sampling Within Experimental Unit", "Repeated Measures?", "Measurement Timing"))
-    write_sheet("6. Questions", rv$questions,
+    write_sheet("5. Questions", rv$questions,
                 c("Trial ID", "Response Variable", "Effect Type", "Factor(s) Involved",
                   "What You Want to Know", "Research Question"))
-    write_sheet("7. Implementation", rv$implementation,
+    write_sheet("6. Implementation", rv$implementation,
                 c("Trial ID", "Location", "Year", "Implementation Contact", "Number of Replicates",
                   "Experimental Layout", "Notes or Deviations"))
-    write_sheet("8. Summary", summary_df(),
+    write_sheet("7. Summary", summary_df(),
                 c("Trial ID", "Trial Name", "Implementations", "Designs", "Analyses", "Multi-factor",
                   "Interaction", "Multi-site", "Non-standard Response", "Split/Strip Layout",
                   "Complexity", "Design Support Requested", "Analysis Support Requested",
@@ -1182,7 +1182,7 @@ server <- function(input, output, session) {
       Name = input$signoff_name, Role = input$signoff_role, Date = input$signoff_date,
       stringsAsFactors = FALSE
     )
-    write_sheet("9. Roles & Sign-off", so)
+    write_sheet("8. Roles & Sign-off", so)
 
     tmp <- tempfile(fileext = ".xlsx")
     on.exit(unlink(tmp), add = TRUE)

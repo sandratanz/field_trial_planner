@@ -26,6 +26,7 @@ browser. There's no server behind it — it's just a website.
 
    ```
    https://<your-username>.github.io/<your-repo-name>/
+   https://sandratanz.github.io/field-trial-planner/
    ```
 
    (GitHub also shows this URL under **Settings → Pages** once it's live.)
@@ -47,14 +48,14 @@ The app mirrors the ACP structure:
 | Tab | ACP Section | What's collected |
 |---|---|---|
 | 1. Project Overview | Section 1 | Project title, ID, PI, contact, overall objective |
-| 2.1 Trials | Section 2.1 | One row per trial: name, aim, support requested |
-| 2.2 Factors & Levels | Section 2.2 | Treatment factors per trial, and a description of every level |
-| 2.4 Responses | Section 2.4 | Response variables, units, data type, measurement method, sampling, timing |
-| 2.5 Questions | Section 2.5 | Research questions built from response + effect type + factor(s), with an auto-generated question sentence |
-| 2.6 Implementation | Section 2.6 | Every site x year implementation, replicates, layout, deviations |
-| 2.7 Summary | Section 2.7 | Auto-calculated: implementations, designs, analyses, and complexity flags per trial |
-| Roles & Sign-off | Section 3–4 | Static responsibilities text (from the template) plus a sign-off block |
-| Save, Load & Download | — | Save all progress to a `.rds` file, reload it later, and export everything as one Excel workbook for AAGI |
+| 2. Trials | Section 2 | One row per trial: name, aim, support requested |
+| 3. Factors & Levels | Section 3 | Treatment factors per trial, and a description of every level |
+| 4. Responses | Section 4 | Response variables, units, data type, measurement method, sampling, timing |
+| 5. Questions | Section 5 | Research questions built from response + effect type + factor(s), with an auto-generated question sentence |
+| 6. Implementation | Section 6 | Every site x year implementation, replicates, layout, deviations |
+| 7. Summary | Section 7 | Auto-calculated: implementations, designs, analyses, and complexity flags per trial |
+| 8. Roles & Sign-off | Section 8 | Static responsibilities text (from the template) plus a sign-off block |
+| 9. Save, Load & Download | Section 9 | Save all progress to a `.rds` file, reload it later, and export everything as one Excel workbook for AAGI |
 
 Dropdowns for layout type, data type, effect type, etc. are taken directly
 from the "Lists" sheet in `ACP_interactive_RM.xlsx`.
@@ -76,10 +77,10 @@ shiny::runApp("app.R")
 
 ## Notes / things you may want to tweak
 
-- **Section 2.3 (Replicates)** in the spreadsheet is guidance text rather
+- The **Replicates** guidance in the spreadsheet is guidance text rather
   than a data-entry table, so it isn't a separate tab — the number of
-  replicates is instead captured per implementation in Section 2.6.
-- **Section 2.7 (Power and Precision)** in the spreadsheet is marked as an
+  replicates is instead captured per implementation in Section 6.
+- **Power and Precision** in the spreadsheet is marked as an
   optional future addition, not built here.
 - **Save/Load progress** works the same way whether the app is running
   locally or via GitHub Pages — it downloads/reads a `.rds` file through
